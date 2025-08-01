@@ -1,0 +1,283 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Varela+Round&display=swap");
+
+body {
+  /* background-color: #5c677d; */
+  /* background: linear-gradient(180deg, #a9746e 0%, #2e2a28 100%); */
+  /* background: linear-gradient(180deg, #c97e50 0%, #362b25 100%); */
+  background: url("2a5d91ab-2cff-4b2c-bc93-df6b9f2ea43e.png") center/cover
+    no-repeat fixed;
+  background-blend-mode: overlay;
+  background-color: rgba(0, 0, 0, 0.8); /* Adds contrast to foreground */
+}
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+nav {
+  font-family: "Ubuntu", sans-serif;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  list-style: none;
+  height: 65px;
+  color: #f2e9e4;
+
+  background-color: #252422;
+}
+nav ul li {
+  padding: 0 12px;
+}
+.brand img {
+  width: 44px;
+  padding: 0 8px;
+}
+.brand {
+  display: flex;
+  font-weight: bolder;
+  align-items: center;
+  font-size: 1.3rem;
+  /* color: white; */
+}
+.container {
+  min-height: 72vh;
+  display: flex;
+  width: 70%;
+  border-radius: 12px;
+  padding: 34px;
+  margin: 23px auto;
+  background-color: #252422;
+  color: #f2e9e4;
+  font-family: "Varela Round", sans-serif;
+  background-image: url(bg.jpg);
+  background-size: cover;
+}
+.bottom {
+  position: sticky;
+  height: 130px;
+  background-color: #252422;
+  bottom: 0;
+
+  color: #f2e9e4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#myProgressBar {
+  width: 80vw;
+  cursor: pointer;
+}
+.icons {
+  margin: 12px 0;
+}
+.icons i {
+  cursor: pointer;
+}
+/* Add a subtle shadow and scale effect */
+.songitem {
+  height: 60px;
+  display: flex;
+  background-color: #f2e9e4;
+  width: 80%;
+  color: #252422;
+  margin: 12px 0;
+  border-radius: 32px;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, background-color 0.4s ease,
+    box-shadow 0.3s ease;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+/* Hover effects: scale and glow */
+.songitem:hover {
+  background-color: #312244;
+  color: #f2e9e4;
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(49, 34, 68, 0.4);
+}
+
+/* Animate image slightly */
+.songitem img {
+  width: 43px;
+  margin: 0 16px;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+}
+
+.songitem:hover img {
+  transform: rotate(3deg) scale(1.1);
+}
+
+/* Make play icon pop */
+.songItemPlay {
+  font-size: 18px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.songitem:hover .songItemPlay {
+  color: #e0aaff;
+  transform: scale(1.2);
+}
+
+/* Timestamp hover hint */
+.timestamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+/* .songitem {
+  height: 50px;
+  display: flex;
+  background-color: #f2e9e4;
+  width: 80%;
+  color: #252422;
+  margin: 12px 0;
+  border-radius: 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+.songitem:hover {
+  background-color: #312244;
+  color: #f2e9e4;
+  transition: 0.4s ease-in-out;
+}
+.songitemcontainer {
+  margin-top: 30px;
+}
+.songitem img {
+  width: 43px;
+  margin: 0 23px;
+  border-radius: 32px;
+}
+.timestamp {
+  margin: 0 23px;
+}
+.timestamp i {
+  cursor: pointer;
+} */
+.songinfo {
+  position: absolute;
+  font-family: "Varela Round", sans-serif;
+  /* top: 1px; */
+  /* bottom: 10px; */
+  left: 10vw;
+}
+.songinfo img {
+  opacity: 0;
+  /* position: absolute; */
+  /* right: 0px; */
+
+  transition: opacity 0.4s ease-in;
+  /* margin-top: 100px; */
+  /* padding-top: 40px; */
+}
+
+/* added from gpt */
+/* 🔥 Keyframe for interactive hover pulse + lift */
+@keyframes liftGlow {
+  0% {
+    transform: scale(1) translateY(0);
+    box-shadow: 0 0 0px rgba(224, 170, 255, 0);
+  }
+  50% {
+    transform: scale(1.03) translateY(-6px);
+    box-shadow: 0 12px 24px rgba(224, 170, 255, 0.25);
+  }
+  100% {
+    transform: scale(1.01) translateY(-3px);
+    box-shadow: 0 6px 12px rgba(224, 170, 255, 0.2);
+  }
+}
+
+/* 🎯 Apply the animation on hover */
+.songitem:hover {
+  animation: liftGlow 0.6s ease-in-out forwards;
+  background: linear-gradient(to right, #312244, #5b2a86);
+  color: #f2e9e4;
+}
+
+/* 💿 Animate album image with bounce + glow */
+.songitem:hover img {
+  transform: rotate(-2deg) scale(1.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* 🔊 Play icon interactive pulse */
+.songitem:hover .songItemPlay {
+  animation: pulsePlay 1s infinite ease-in-out;
+  color: #e0aaff;
+}
+
+@keyframes pulsePlay {
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(224, 170, 255, 0);
+  }
+  50% {
+    transform: scale(1.4);
+    text-shadow: 0 0 12px rgba(224, 170, 255, 0.7);
+  }
+}
+
+/* added from gpt 2 */
+@keyframes bgFloatZoom {
+  0% {
+    background-size: 100%;
+    background-position: center;
+  }
+  50% {
+    background-size: 105%;
+    background-position: center 10px;
+  }
+  100% {
+    background-size: 100%;
+    background-position: center;
+  }
+}
+
+.container {
+  animation: bgFloatZoom 20s ease-in-out infinite;
+  background-repeat: no-repeat;
+}
+/* third one gpt */
+.music-visualizer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 70%
+  );
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+}
